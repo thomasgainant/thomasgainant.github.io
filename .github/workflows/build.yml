@@ -33,10 +33,15 @@ jobs:
       - name: Copy built assets
         run: cp -r src/dist/assets/* assets/
 
-      - name: Update index.html
+      - name: Update asset links in index.html
         run: |
-          sed -i 's|src="/assets/|src="./assets/|g' index.html
-          sed -i 's|href="/assets/|href="./assets/|g' index.html
+          # Extract the new asset filenames from generated index.html
+          JS_FILE=$(grep -oP 'src="/assets/\K[^"]+' src/dist/index.html | head -1)
+          CSS_FILE=$(grep -oP 'href="/assets/\K[^"]+' src/dist/index.html | head -1)
+          
+          # Update the root index.html with new filenames
+          sed -i "s|src=\"/assets/[^\"]*\.js\"|src=\"/assets/$JS_FILE\"|" index.html
+          sed -i "s|href=\"/assets/[^\"]*\.css\"|href=\"/assets/$CSS_FILE\"|" index.html
 
       - name: Commit and push changes
         run: |
