@@ -46,24 +46,24 @@ jobs:
           script_tags = re.findall(r'<script[^>]*src="/assets/[^"]*"[^>]*></script>', generated)
           link_tags = re.findall(r'<link[^>]*href="/assets/[^"]*"[^>]*>', generated)
           
-          print(f"Found {len(script_tags)} script tag(s): {script_tags}")
-          print(f"Found {len(link_tags)} link tag(s): {link_tags}")
+          print(f"Found {len(script_tags)} script tag(s)")
+          print(f"Found {len(link_tags)} link tag(s)")
           
           # Read the root index.html
           with open('index.html', 'r') as f:
               root_html = f.read()
           
-          # Replace ALL script tags with assets
-          root_html = re.sub(r'<script[^>]*src="/assets/[^"]*"[^>]*></script>', '', root_html)
-          for script_tag in script_tags:
-              # Find the right place to insert (before </head>)
-              root_html = root_html.replace('</head>', f'{script_tag}\n    </head>', 1)
+          # Remove ALL old script tags with assets
+          root_html = re.sub(r'<script[^>]*src="/assets/[^"]*"[^>]*></script>\n?', '', root_html)
           
-          # Replace ALL link tags with assets
-          root_html = re.sub(r'<link[^>]*href="/assets/[^"]*"[^>]*>', '', root_html)
-          for link_tag in link_tags:
-              # Find the right place to insert (before </head>)
-              root_html = root_html.replace('</head>', f'{link_tag}\n    </head>', 1)
+          # Remove ALL old link tags with assets
+          root_html = re.sub(r'<link[^>]*href="/assets/[^"]*"[^>]*>\n?', '', root_html)
+          
+          # Combine all new asset tags
+          new_asset_tags = '\n    '.join(link_tags + script_tags)
+          
+          # Insert all new tags before </head>
+          root_html = root_html.replace('</head>', f'    {new_asset_tags}\n  </head>')
           
           # Write back to root index.html
           with open('index.html', 'w') as f:
