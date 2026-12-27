@@ -36,17 +36,27 @@ jobs:
       - name: Update asset links in index.html
         run: |
           # Extract the new asset filenames from generated index.html
-          JS_FILE=$(grep -oP 'src="/assets/\K[^"]+' src/dist/index.html | head -1)
-          CSS_FILE=$(grep -oP 'href="/assets/\K[^"]+' src/dist/index.html | head -1)
+          JS_FILE=$(grep 'src="/assets/' src/dist/index.html | sed -n 's/.*src="\/assets\/\([^"]*\).*/\1/p')
+          CSS_FILE=$(grep 'href="/assets/' src/dist/index.html | sed -n 's/.*href="\/assets\/\([^"]*\).*/\1/p')
+          
+          echo "JS_FILE=$JS_FILE"
+          echo "CSS_FILE=$CSS_FILE"
           
           # Update the root index.html with new filenames
-          sed -i "s|src=\"/assets/[^\"]*\.js\"|src=\"/assets/$JS_FILE\"|" index.html
-          sed -i "s|href=\"/assets/[^\"]*\.css\"|href=\"/assets/$CSS_FILE\"|" index.html
+          if [ ! -z "$JS_FILE" ]; then
+            sed -i "s|src=\"/assets/[^\"]*\.js\"|src=\"/assets/$JS_FILE\"|" index.html
+          fi
+          if [ ! -z "$CSS_FILE" ]; then
+            sed -i "s|href=\"/assets/[^\"]*\.css\"|href=\"/assets/$CSS_FILE\"|" index.html
+          fi
 
       - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/
-          git add index.html
-          git diff --quiet && git diff --staged --quiet || (git commit -m "build & deploy" && git push)
+          git add assets/ index.html
+          if ! git diff --quiet --cached; then
+            git commit -m "build & deploy"
+            git push
+          fi
+
