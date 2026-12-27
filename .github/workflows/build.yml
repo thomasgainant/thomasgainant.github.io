@@ -35,20 +35,42 @@ jobs:
 
       - name: Update asset links in index.html
         run: |
-          # Extract the new asset filenames from generated index.html
-          JS_FILE=$(grep 'src="/assets/' src/dist/index.html | sed -n 's/.*src="\/assets\/\([^"]*\).*/\1/p')
-          CSS_FILE=$(grep 'href="/assets/' src/dist/index.html | sed -n 's/.*href="\/assets\/\([^"]*\).*/\1/p')
+          python3 << 'EOF'
+          import re
           
-          echo "JS_FILE=$JS_FILE"
-          echo "CSS_FILE=$CSS_FILE"
+          # Read the generated index.html
+          with open('src/dist/index.html', 'r') as f:
+              generated = f.read()
           
-          # Update the root index.html with new filenames
-          if [ ! -z "$JS_FILE" ]; then
-            sed -i "s|src=\"/assets/[^\"]*\.js\"|src=\"/assets/$JS_FILE\"|" index.html
-          fi
-          if [ ! -z "$CSS_FILE" ]; then
-            sed -i "s|href=\"/assets/[^\"]*\.css\"|href=\"/assets/$CSS_FILE\"|" index.html
-          fi
+          # Extract ALL script and link tags for assets
+          script_tags = re.findall(r'<script[^>]*src="/assets/[^"]*"[^>]*></script>', generated)
+          link_tags = re.findall(r'<link[^>]*href="/assets/[^"]*"[^>]*>', generated)
+          
+          print(f"Found {len(script_tags)} script tag(s): {script_tags}")
+          print(f"Found {len(link_tags)} link tag(s): {link_tags}")
+          
+          # Read the root index.html
+          with open('index.html', 'r') as f:
+              root_html = f.read()
+          
+          # Replace ALL script tags with assets
+          root_html = re.sub(r'<script[^>]*src="/assets/[^"]*"[^>]*></script>', '', root_html)
+          for script_tag in script_tags:
+              # Find the right place to insert (before </head>)
+              root_html = root_html.replace('</head>', f'{script_tag}\n    </head>', 1)
+          
+          # Replace ALL link tags with assets
+          root_html = re.sub(r'<link[^>]*href="/assets/[^"]*"[^>]*>', '', root_html)
+          for link_tag in link_tags:
+              # Find the right place to insert (before </head>)
+              root_html = root_html.replace('</head>', f'{link_tag}\n    </head>', 1)
+          
+          # Write back to root index.html
+          with open('index.html', 'w') as f:
+              f.write(root_html)
+          
+          print("index.html updated successfully")
+          EOF
 
       - name: Commit and push changes
         run: |
