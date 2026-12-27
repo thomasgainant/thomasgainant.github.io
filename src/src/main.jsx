@@ -18,7 +18,7 @@ import { Page } from './page'
 */
 
 export const projectList = [
-    {
+    /*{
         id: 0,
         thumbnail: "twothirds-logo.png",
         name: "twothirds.fr",
@@ -26,18 +26,26 @@ export const projectList = [
         link: "https://twothirds.fr/",
         description: "Created for freelancing missions and internal projects in multimedia and gaming.",
         date: "2015 - ?"
-    },
+    },*/
     {
         id: 3,
         thumbnail: "/matiere noire.png",
         name: "Matière Noire",
         subname: "Matière Noire",
-        link: "https://www.youtube.com/@matierenoire5248",
-        description: "The eponymous and first album of my ambient one man black metal musical project.<br/>\
+        link: "https://www.youtube.com/@matierenoireblackmetal",
+        description: "The first album of my ambient one man black metal musical project.<br/>\
         The album is still in writing and not yet released in its physical form.",
         date: "2015 - ?"
     },
     {
+        id: 1,
+        thumbnail: "tricot-studio.png",
+        name: "tricot.studio",
+        link: "https://tricot.studio",
+        description: "Online tool to paint pixel art on low poly models",
+        date: "2026"
+    },
+    /*{
         id: 1,
         thumbnail: "scale.svg",
         name: "Who Pays What?",
@@ -54,7 +62,7 @@ export const projectList = [
         description: "Web game version of word search puzzles, procedurally generated.<br/>\
         Built to test the new features of a new frontend framework version and compare it with the old ones.",
         date: "2024"
-    },
+    },*/
     {
         id: 2,
         thumbnail: "bal-des-bobards.png",
@@ -62,6 +70,22 @@ export const projectList = [
         link: "/le-bal-des-bobards",
         description: "Political and satirical web game created in response to the different 2016-2017 primary elections in France.",
         date: "2016 - 2017"
+    },
+    {
+        id: 33,
+        thumbnail: "/energy-heroes.png",
+        name: "Energy Heroes",
+        link: "https://www.youtube.com/watch?v=gLwRFL-bTHs",
+        description: "A video game mixing TPS and MOBA on which I worked.",
+        date: "2013 - 2015"
+    },
+    {
+        id: 3,
+        thumbnail: "/aukdyssey.jpg",
+        name: "Aukdyssey",
+        link: "https://www.dailymotion.com/video/x89k8fe",
+        description: "Reflex mobile game about penguin sliding on ice.",
+        date: "2013"
     },
     {
         id: 4,
@@ -259,6 +283,7 @@ export const experienceList = [
       company: "<a href=\"https://www.axelspringer.com/\">Axel Springer National Media & Tech</a>",
       location: "Berlin 🇩🇪",
       startDate: "August 2021",
+      endDate: "May 2026",
       content: "<p>As a software developer affected to the Business Integration team, most of my tasks involve implementing front end solutions within an online advertising big data environment.</p>\
       <p>Our applications help online advertising experts, data analysis and online marketing professionals inside the whole Axel Springer group to reach better advertising deals and higher turnovers in different online advertising business models (digital ads on our different web sites, mobile apps, in a programmatic way or direct business...). </p>\
       <p>Our team is in charge of the communication to the different supply-side platforms that are involved in our business models (Xandr, Google, Facebook...) to create and synchronize such deals but also gather the data (number of display, clicks, formats used, etc.) from those SSPs and prepare it to be used in our apps for the online marketing branch.</p>\
@@ -268,10 +293,41 @@ export const experienceList = [
       <p>But I think the most important ingredient is the really specific environment we involve within our company: half of us are foreigners, the rest are Germans. We are a team within a very international company, which itself is part of a formerly very german firm. The result is that we are the only team within our company which communicates in broken but straightforward german. We follow the culture of accountability, punctuality and independance... but add just enough altruism, spontaneity and small talk to the mix. I love that.</p>\
       <p>It feels good to work with professionals striving to be better and being better than you are: they will in the end make you also a better profesional.</p>",
       tags: [{ name: "Angular", type: "Framework"}, { name: "Typescript", type: "Language"}, { name: "HTML", type: "Language"}, { name: "CSS", type: "Language"}, { name: "SCSS", type: "Language"}, { name: "RxJS", type: "Framework"}, { name: "Akita", type: "Framework"}, { name: "Tailwind", type: "Framework"}, { name: "Javascript", type: "Language"}, { name: "Java", type: "Language"}, "SpringBoot", "JHipster", "Bootstrap", "AWS", "AWS Cloud Formations", "AWS Elastic Beanstalk", "AWS Lambda", "AWS S3", "NodeJS", "Cypress", "Karma", "Storybook", "SonarQube", "Snyk", "Splunk", "Git", "GitHub", "GitHub Actions", "React", "Jira", "Scrum", "Scrumban"]
+  },
+  {
+      id: 15,
+      title: 'Senior Software Engineer',
+      company: "<a href=\"https://www.gema.de/\">Gesellschaft für musikalische Aufführungs- und mechanische Vervielfältigungsrechte (GEMA)</a>",
+      location: "Berlin 🇩🇪",
+      startDate: "June 2026",
+      content: `<p>Building and maintaining the public application used for licensing publicly used intellectual property items, i.e. booking a playlist for your public music event and getting musical artists to rightfully receive their royalties.</p>
+<p>Building and maintaining the back office applications used for the administration of the titles and setlists database.</p>
+<p>Basically, the company I work for is an association founded to redistribute yearly 1,5 billion euros in license fees to its members, all working in the music industry. Our features serve 67% of this revenue as of 2026. My working language is German.</p>
+<p>Angular + Golang (Gin) + Spring Boot + Material UI + Module Federation/Native Federation + Jenkins + GitHub Actions + Dagger + Google Cloud (Cloud Run & GKE) + ArgoCD + Terraform & Terragrunt + Kubernetes</p>`,
+      tags: [{ name: "Angular", type: "Framework"}, { name: "Typescript", type: "Language"}, { name: "Golang", type: "Language"}, { name: "HTML", type: "Language"}, { name: "CSS", type: "Language"}, { name: "SCSS", type: "Language"}, { name: "RxJS", type: "Framework"}, { name: "Javascript", type: "Language"}, { name: "Java", type: "Language"}, "SpringBoot", "Google Cloud", "GKE", "Terraform", "ArgoCD", "NodeJS", "Cypress", "Karma", "Storybook", "Sonar", "Git", "GitHub", "GitHub Actions", "Jira", "Kanban"]
   }
 ];
 
 export const logEntries = [
+    {
+        id: "resisting-cognitive-surrender",
+        title: "Resisting cognitive surrender",
+        date: "09.12.2026",
+        originalLink: "https://lnkd.in/p/e2sVKnzC",
+        content: `<h3></h3>
+        <p>Let's say you want to write a thesis in order to validate your doctorate. Would you, after you asked Claude to fully generate the LaTeX file in english, check if the text contains any characters from the Hebrew alphabet? Absurd, right? This is not what people spend their time with when they have to write a thesis.</p>
+        <p>And let's say you need to validate the theory in your thesis by putting side by side fresh real data and predictions from a machine learning model you built. Would you have simply built this model by asking the agent to "generate a machine learning algorithm in Python. make no mistakes." and simply feed this code past data available to you?</p>
+        <p>Without learning the basics of linear regression or gradient descent, regardless of your field? Or learning the basics of a version control system to back your code up or improve it later? Would you be able to explain every single line of text and code that you submitted for examination to professors and experts? Would you then deserve a title like PhD, supposedly proving your expert knowledge on a subject?</p>
+        <p>While you are checking if the AI-generated form of your thesis is correct and not if its content is groundbreaking, wouldn't that, on the long term and for everyone, lower the value of the highest diploma one can get? Wouldn't that somehow ruin a bit the higher purpose of science and research, which is helping humanity better understand our reality?</p>
+        <p>When people get skeptical about AI, other people often assume that you are simply against it. No. Just as always in life, one should be against delegating all your agency and all the responsibilities you have to take to truly own your work. In life, you can't cheat your way to comprehension.</p>
+        <p>If you cheat for it, you damage the higher purpose you are involved in, either it is something like research or something more down-to-earth like some software engineering project. This excellent article from Kunal Bhalla sums up it all. The concept of imposing yourself a "vibe limit" is very interesting, whether it is about writing a thesis or writing code.</p>
+        <p>Some interesting quotes:</p>
+        <p><blockquote>"In the early days when I would build things by hand I’d be able to quickly diagnose any bug or misbehavior based on my familiarity with building and maintaining the code: the more I rely on agents, the more my only option is to spin up one more session and hope; and the automated fix then further reduces my understanding in a self-reinforcing loop."</blockquote></p>
+        <p><blockquote>"At the end of the day, I’m responsible and accountable for what I build, not the agents. Surrendering agency and not thinking basically makes me accountable without any meaningful ownership. There’s also the small matter of pride in the quality of my work."</blockquote></p>
+        <p><blockquote>"The first step for me has been to internalize that I can’t truly have my cake and eat it: I can go terribly, inhumanly fast at building things but I need to accept that there’s no way to retain the mechanical sympathy, depth and confidence I used to have without putting in the effort. Time that used to be only counted as building a system also involved comprehension; agents can drive the time to build to zero but the next bottleneck – comprehension – hasn’t moved much so far."</blockquote></p>
+        <p>Yup. You can't always have your cake and eat it. Read the essay here:</p>
+        <p><a href="https://knlb.dev/essays/surrender">Resisting Cognitive Surrender</a></p>`
+    },
     /*{
         id: "i-saw-ai-destroy-a-piece-of-german-history",
         title: "I saw AI destroy a piece of german history, i.e. one of the most famous german newspapers company",

@@ -42,13 +42,13 @@ export function Page({content}){
             </div>
             <div id="description">
                 <p>Welcome to my personal website!</p>
-                <p>I am a 1988 born software developer, raised in small city in southwestern France, currently living in Berlin, Germany.</p>
+                <p>I am a 1988 born software developer, raised in Limoges, a small city in southwestern France, currently living in Berlin, Germany.</p>
                 <p>I love building stuff on my computer since my teenage years. I think the real spur was when I realised I could create my own levels on my still favourite game of all time: Half-Life. Until that day, I could barely stay a day away from my machine. I am a real introvert who grew up in a culture of extraverts, so I feel lucky to have been able to build my career out of such hobby.<br/>
                 I have a multimedia development degree and on top of this a game design degree. I worked for a few years in the video game industry and still have a passion for creating video games. I am always fiddling with game development und love using Unity3d in game jams.</p>
                 <p>I love learning languages but am currently stuck with learning my fifth: polish, a tough one. I am also learning since a decade the dialect of my grand parents, occitan.<br/>
                 One of my other passion is history, particularly military history in the XVIIIth century.<br/>
-                I am also involved in music, especially black metal. I have a music project myself which mixes my musical tastes and my interest in ufology.<br/>
-                I have a passion for the self-defence sport krav maga, which gave me more self-confidence and discipline. I also love to watch hockey and rugby.</p>
+                I am also involved in music, especially black metal. I have a music project myself which mixes my musical tastes and my interest in space & ufology.<br/>
+                I have a passion for the self-defence sport krav maga, which gave me more self-confidence and discipline. I also love to watch hockey and play touch rugby.</p>
                 <p>Appono astos! Love is the law! Stand up straight with your shoulders back! Work on leaving a worthy legacy! And enjoy your stay here below!</p>
             </div>
             <div id="links">
